@@ -1,0 +1,51 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Battleworld — Multiverse Atlas</title>
+<style>
+@font-face{font-family:title;src:url(title.woff2)}@font-face{font-family:body;src:url(body.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#030811;color:white;font:16px body,Arial;overflow:hidden;--a:#ff693c}canvas,#labels{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#labels{pointer-events:none}#world{cursor:grab}#world:active{cursor:grabbing}
+button,input{font:inherit;color:inherit;background:none;border:none}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}button:hover{color:var(--a)}header,footer{position:absolute;left:4%;right:4%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}header{top:4%}button{pointer-events:auto}#brand{font:bold 14px body;letter-spacing:2px;text-transform:uppercase;padding:0}#brand svg{color:var(--a);width:40px;height:40px}nav{display:flex;gap:10px}nav button,.rail button,.round{height:44px;width:44px;border:1px solid #d4eeff42;border-radius:50%;background:#07111cbf}
+main{position:absolute;left:5%;top:48%;transform:translateY(-50%);width:35%;pointer-events:none;text-shadow:0 2px 18px #01070d}small,.meta{font:bold 12px body;color:var(--a);letter-spacing:2.6px;text-transform:uppercase;display:flex;align-items:center;gap:12px}small:before{content:'';height:3px;width:34px;background:currentColor}
+h1,h2{font:normal 6.6vw/.96 title,Impact;letter-spacing:-.022em;margin:14px 0 22px;text-transform:uppercase}p{color:#d1dae4;max-width:350px;line-height:1.65;margin:0 0 30px;text-wrap:pretty}.cta{background:var(--a);padding:17px 24px;color:#120e0a;border-radius:6px;font:bold 15px body}.cta:hover{color:black;background:#ff9169}
+.rail{position:absolute;right:4%;top:50%;transform:translateY(-50%);display:grid;gap:10px}.on{color:var(--a)!important;border-color:#ff774966!important}
+footer{bottom:4%;color:#b2c2d0;font-size:13px}footer div,footer span{display:flex;align-items:center;gap:10px}footer div{gap:26px}footer svg{width:17px}.meta{color:#d3dfe9;font-size:12px;letter-spacing:1.7px}.meta i{display:block;background:var(--a);width:7px;height:7px;transform:rotate(45deg)}
+.pin{position:absolute;white-space:nowrap;transform:translate(-50%,-100%);padding:6px 10px;background:#040c17db;border:1px solid #ffffff48;border-radius:4px;font:bold 12px body;letter-spacing:.4px;box-shadow:0 3px 12px #0005}.pin:after,.pin:before{position:absolute;content:'';top:100%;height:21px;width:1px;background:#fff9;left:50%}.pin:after{margin:19px 0 0 -4px;width:7px;height:7px;background:white;border-radius:50%;box-shadow:0 0 0 4px #ffffff38;border:1px solid #0009}.capital{background:#e8572e;border-color:#ffb281}.capital:after{background:var(--a);box-shadow:0 0 0 5px #ff794969}.pin:hover{background:white;color:black}
+dialog{margin:0;height:100%;max-height:none;width:min(428px,100%);max-width:100%;background:#09121df7;color:white;padding:32px;border:none;border-right:1px solid #ffffff20}dialog::backdrop{background:#0006}h2{font-size:42px}dialog .round{float:right}input{border:1px solid #ffffff40;border-radius:6px;padding:14px;width:100%;margin-bottom:12px}#rows button{width:100%;justify-content:flex-start;padding:15px 2px;border-bottom:1px solid #ffffff1d;text-align:left}#rows b{font:13px monospace;color:#9daab8}#rows i{width:10px;height:10px;border-radius:50%;margin:0 6px}#source{color:#ffa988;font-size:14px;margin:-14px 0 26px}#details h1{font-size:clamp(40px,5vw,94px)}[hidden]{display:none!important}#loading{position:absolute;top:48%;left:60%;pointer-events:none}
+@media(max-aspect-ratio:1/1){header{top:2.5%}#brand{font-size:11px;letter-spacing:1px}#brand svg{width:31px}nav button,.rail button{width:38px;height:38px}main{top:auto;bottom:4%;left:6%;width:88%;transform:none}h1{font-size:min(15vw,8vh);margin:8px 0}p{font-size:14px;line-height:1.45;margin-bottom:14px;max-width:95%}footer{display:none}.rail{right:2%;top:34%;gap:6px}.rail button{background:#06101ae6}.pin{font-size:11px;padding:5px 7px}small{font-size:11px}.cta{padding:13px 17px}#details h1{font-size:min(9vw,5.4vh)}#source{margin:0 0 12px;font-size:13px}#loading{left:32%;top:33%}}
+@media(max-height:600px) and (orientation:landscape){footer{display:none}main{top:56%;width:40%}p{font-size:13px;line-height:1.35;margin-bottom:14px}h1,#details h1{font-size:6vw;margin:7px 0}#source{margin:0 0 8px}.cta{padding:10px}.rail{right:2%}}
+body:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#030812ef,#030812bd 24%,transparent 48%),linear-gradient(0deg,#030812a6,transparent 12%);opacity:0;transition:opacity .3s}body.focused:after,body.zoomed:after{opacity:1}main,header,footer,.rail,#labels{z-index:1}
+@media(max-aspect-ratio:1/1){body:after{background:linear-gradient(0deg,#030812 5%,#030812ec 30%,transparent 53%)}}
+
+#sample{font:bold 14px body;padding:15px 10px;text-decoration:underline;text-underline-offset:5px}
+#exit,#enter{margin:0 6px 7px 0}
+#exit,#spots{display:none}
+.inside #exit{display:inline-flex}
+.focused #browse{background:#121f2cee;border:1px solid #8292a3;color:white;padding:15px;margin:0 5px 7px 0}
+.focused #browse:hover{border-color:var(--a)}
+.inside #enter,.inside #tags,.inside #back,.focused #sample{display:none}
+.inside #spots{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 20px}
+#spots button{font:14px body;border:1px solid #8593a2;border-radius:5px;background:#080f19dc;padding:10px}
+.inside #details h1{font-size:clamp(34px,4.1vw,74px)}
+.inside main{width:31%}
+.inside #tap{font-size:0}.inside #tap:after{content:'Select a detail';font-size:13px}
+@media(max-aspect-ratio:1/1){
+.inside main{width:90%;left:5%;bottom:2%}
+.inside #details h1{font-size:min(7vw,3.7vh)}
+.inside #spots{gap:4px;margin-bottom:8px}
+#spots button{font-size:12px;padding:7px}
+.inside #source{font-size:12px;margin-bottom:8px}
+.inside p{font-size:13px;line-height:1.28;margin-bottom:8px}
+.focused #browse,.focused .cta{font-size:13px;padding:11px}
+.inside:after{background:linear-gradient(0deg,#030812 15%,#030812e8 37%,transparent 55%)}
+#sample{padding:10px 4px;font-size:13px}
+}
+@media(max-height:670px){.focused main{max-height:77vh;overflow:auto;pointer-events:auto;top:auto;bottom:5%;transform:none}.inside #spots{margin-bottom:8px}.inside #details h1{font-size:28px}.inside p{font-size:13px}}
+</style>
+<canvas id="sky"></canvas><canvas id="world" aria-label="Interactive Battleworld globe"></canvas><div id="labels"></div><span id="loading">Mapping the domains…</span>
+<header><button id="brand"><svg viewBox="0 0 40 40" style="stroke-width:2.6"><circle cx="20" cy="20" r="15"/><path d="M18 5l7 10-11 9 7 11M5 19C-9 36 30 24 37 13Q40 8 32 9"/></svg>Multiverse Atlas</button><nav><button id="sound" title="Ambient sound" aria-label="Ambient sound"></button><button id="guide" title="Atlas guide" aria-label="Atlas guide"></button></nav></header>
+<main><section id="intro"><small>Secret Wars &nbsp; / &nbsp; 2015</small><h1>Battleworld</h1><p>When the multiverse collapsed, Doctor Doom forged a single world from its remnants. Explore all 41 locations on the Secret Wars map.</p></section>
+<section id="details" hidden><small id="num"></small><h1 id="name"></h1><p id="story"></p><div id="source"></div></section>
+<div id="spots"></div><button id="enter" class="cta" hidden>Enter interior</button><button id="exit" class="cta">Exit interior</button><button id="browse" class="cta">Explore domains</button><button id="sample">Inside Doomstadt</button> <button class="round" hidden id="back" aria-label="Return to globe" title="Return to globe"></button></main>
+<div class="rail"><button id="plus" title="Zoom in"></button><button id="minus" title="Zoom out"></button><button id="reset" title="Reset view"></button><button id="tags" class="on" title="Toggle labels"></button></div>
+<footer><span class="meta"><i></i> Earth-15513</span><div><span id="drag">Drag to rotate</span><span id="scroll">Scroll to zoom</span><span id="tap">Select a location</span></div></footer>
+<dialog id="panel"><button id="close" class="round" aria-label="Close"></button><section id="index"><small>Battleworld</small><h2>Domain index</h2><input type=search id="search" placeholder="Search locations or comics" aria-label="Search locations or comics"><div id="rows"></div></section>
+<section id="help"><small>Secret Wars</small><h2>Atlas guide</h2><p>Drag the globe to turn it. Pinch or scroll to zoom. Select a location and choose Enter interior. Drag to turn the room, then tap a resident, landmark or object to inspect it. Choose Room view to step back. Tap land or a label to inspect a location. Use the index to find any of the 41 map entries.</p><p>Use the tag button to hide labels. The crosshair restores the opening view. Press Escape to close a panel or return to the globe.</p><h2>Comic sources</h2><p>This fan atlas follows the numbered map in Marvel’s Secret Wars (2015) by Jonathan Hickman and Esad Ribić. Each entry points to a related issue or series.</p><p>The spherical projection, borders, relief and miniature buildings are artistic interpretations. The atlas covers the main map. The interiors are imagined cutaways. Their residents and props are original illustrations inspired by the stories. Some places within domains appear only in the text.</p></section></dialog>
+<script type=module src="atlas.js"></script></html>
