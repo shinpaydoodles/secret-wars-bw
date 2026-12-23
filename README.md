@@ -2,7 +2,7 @@
 
 An unofficial, interactive Three.js atlas of the world assembled from the remains of Marvel’s multiverse in *Secret Wars* (2015). Explore 41 map locations and open a miniature scene in each one. Each scene has a room overview, a landmark, a resident and an object to inspect.
 
-[Marvel’s Secret Wars reading list](https://share.marvel.com/comics/discover/508/secret-wars) · [Third-party notices](dist/licenses.txt)
+[Explore Battleworld](https://secret-wars-bw.vercel.app/) · [Marvel’s Secret Wars reading list](https://share.marvel.com/comics/discover/508/secret-wars) · [Third-party notices](dist/licenses.txt)
 
 ## What is Battleworld?
 
